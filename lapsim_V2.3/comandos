@@ -1,0 +1,38 @@
+python run_lap.py                                   # usa vehicle_config.toml e track_example.csv
+python run_lap.py --vehicle vehicle_config.toml --track minha_pista.csv --out output --png --standing-start
+python run_lap.py --png --standing-start            # PNG de cada gráfico e largada parada
+
+
+python run_lap.py --vehicle vehicle_config.toml --track minha_pista.csv --out output --png --standing-start
+
+cd lapsim
+python run_lap.py                                          # padrão
+python run_lap.py --dt 0.005 --dt-int 0.0005               # passo do piloto/log e passo interno
+python run_lap.py --hardpoints meus_hardpoints.toml --png  # seus hardpoints e um PNG por gráfico
+
+comando para rodar:
+python run_lap.py --vehicle vehicle_config.toml --track minha_pista.csv --out output --png --standing-start --hardpoints meus_hardpoints.toml --png --dt 0.005 --dt-int 0.0005
+
+cd lapsim
+python track_viewer.py                      # pergunta o modo: [1] 2D  [2] 3D
+python track_viewer.py --mode 2d
+python track_viewer.py --mode 3d --track minha_pista.csv --width 4 --z-exag 8
+python track_viewer.py --mode 2d --select velocidade --save pista.png --hover-at 300   # sem janela
+
+cd lapsim
+python track_viewer.py --mode 3d --width 5 --car-width 1.5 --export-rl racing_line.csv
+python track_viewer.py --mode 2d --select velocidade --hover-rl 215 --save pista.png   # sem janela
+python track_viewer.py --mode 2d --no-rl                                               # sem racing line
+
+python track_viewer.py --mode 2d --track minha_pista.csv --hardpoints meus_hardpoints.toml --select velocidade --hover-rl 215 --save pista.png
+
+python track_viewer.py --mode 3d --track minha_pista.csv --hardpoints meus_hardpoints.toml --width 12 --car-width 1.5 --export-rl racing_line.csv --z-exag 2
+
+python run_lap.py --track minha_pista.csv --hardpoints meus_hardpoints.toml
+python lap_viewer_3d.py --track minha_pista.csv --hardpoints meus_hardpoints.toml --open
+
+
+
+python tune_lap.py --track minha_pista.csv --hardpoints meus_hardpoints.toml
+python run_lap.py --driver output/tuned_driver.toml --vehicle vehicle_config.toml --track minha_pista.csv --out output --png --standing-start --hardpoints meus_hardpoints.toml --png --dt 0.005 --dt-int 0.0005
+python lap_viewer_3d.py --track minha_pista.csv --hardpoints meus_hardpoints.toml --open

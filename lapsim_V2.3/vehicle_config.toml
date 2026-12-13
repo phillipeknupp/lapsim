@@ -1,0 +1,153 @@
+# =============================================================================
+# vehicle_config.toml — configuração do veículo (unidades SI, salvo indicado)
+# Geometria, massas, CG, inércias, suspensão e direção vêm do arquivo de hardpoints (--hardpoints na linha de comando).
+# Qualquer chave omitida assume o valor padrão do código; chaves desconhecidas dão erro.
+# Convenção ISO 8855: x frente, y esquerda, z cima.
+# =============================================================================
+
+extra_yaw_inertia = 0.0                # inércia de guinada adicional não modelada pelas massas [kg m²]
+
+# ----------------------------------------------------------------------------- pneus
+[tire_front]
+radius = 0.2286            # raio efetivo de rolamento [m]
+inertia = 0.35             # roda + pneu + cubo [kg m²]
+mu_x = 1.5                 # pico de atrito longitudinal em fz_nom
+mu_y = 1.5                 # pico de atrito lateral em fz_nom
+load_sens_x = -0.12        # variação relativa do mu por (Fz/Fz_nom - 1)
+load_sens_y = -0.15
+fz_nom = 15000.0            # carga nominal [N]
+peak_slip_ratio = 0.12     # slip longitudinal no pico de força [-]
+peak_slip_angle_deg = 8.0  # ângulo de deriva no pico de força [deg]
+shape_c = 1.4              # forma da MF (queda pós-pico)
+shape_e = -1.0             # curvatura da MF
+rolling_coeff = 0.015      # coeficiente de resistência ao rolamento
+vertical_stiffness = 85000.0  # rigidez vertical do pneu [N/m]
+vertical_damping = 300.0      # amortecimento vertical do pneu [N s/m]
+relaxation_length_x = 0.10    # relaxation longitudinal [m] (<= 0 desliga)
+relaxation_length_y = 0.40    # relaxation lateral [m] (<= 0 desliga)
+camber_thrust_ratio = 0.10    # deriva equivalente por rad de cambagem (empuxo de cambagem)
+camber_opt_deg = 3.0          # cambagem "útil" ótima [deg]
+camber_sens = 15.0            # curvatura do pico de mu_y vs cambagem [1/rad²]
+pneumatic_trail = 0.035       # trail pneumático com deriva -> 0 [m]
+
+[tire_rear]
+radius = 0.2286
+inertia = 0.35
+mu_x = 1.5
+mu_y = 1.5
+load_sens_x = -0.12
+load_sens_y = -0.15
+fz_nom = 15000.0
+peak_slip_ratio = 0.12
+peak_slip_angle_deg = 8.0
+shape_c = 1.4
+shape_e = -1.0
+rolling_coeff = 0.015
+vertical_stiffness = 85000.0
+vertical_damping = 300.0
+relaxation_length_x = 0.10
+relaxation_length_y = 0.40
+camber_thrust_ratio = 0.10
+camber_opt_deg = 3.0
+camber_sens = 15.0
+pneumatic_trail = 0.035
+
+# ----------------------------------------------------------------------------- suspensão (ajustes)
+# A razão de movimento (MR) vem dos hardpoints: rigidez na roda = spring_rate * MR².
+[susp_front]
+spring_rate = 28000.0        # rigidez da mola [N/m]
+damper_bump = 1200.0         # amortecimento em compressão (no amortecedor) [N s/m]
+damper_rebound = 2400.0      # amortecimento em extensão [N s/m]
+arb_rate = 4000.0            # barra anti-rolagem (rigidez de rolagem do eixo) [N m/rad]
+static_camber_deg = -2.5     # cambagem estática (SAE: negativo = topo p/ dentro) [deg]
+static_toe_deg = 0.0         # convergência estática por roda (+ = toe-in) [deg]
+
+[susp_rear]
+spring_rate = 39000.0
+damper_bump = 1650.0
+damper_rebound = 3450.0
+arb_rate = 3000.0
+static_camber_deg = -1.5
+static_toe_deg = 0.0
+
+# ----------------------------------------------------------------------------- aerodinâmica
+# O balanço dianteiro/traseiro e a altura do arrasto vêm do centro de pressão (hardpoints).
+[aero]
+rho = 1.2              # densidade do ar [kg/m³]
+cd_a = 0.28             # Cd * A [m²]
+cl_a = 1             # -Cl * A (downforce positivo) [m²]
+
+# ----------------------------------------------------------------------------- freios
+# pedal -> balance bar -> cilindros mestres -> pressão de linha -> pinças -> torque por roda
+[brakes]
+pedal_force_max = 2500.0          # força no pedal com brake = 1 [N]
+pedal_ratio = 4.2                # relação do pedal
+bias_front = 0.72                # fração da força enviada ao cilindro mestre dianteiro (balance bar)
+master_cyl_dia_front = 0.01905   # diâmetro do cilindro mestre [m]
+master_cyl_dia_rear = 0.0159
+caliper_piston_dia_front = 0.0254 # diâmetro de cada pistão [m]
+caliper_piston_dia_rear = 0.022
+caliper_pistons_front = 2.0      # pistões em UM lado da pinça
+caliper_pistons_rear = 2.0
+pad_friction = 0.55              # atrito pastilha/disco
+rotor_radius_front = 0.085       # raio efetivo do disco [m]
+rotor_radius_rear = 0.085
+pushout_pressure = 300000.0      # pressão de recuo das pastilhas [Pa]
+line_time_constant = 0.03        # atraso hidráulico da linha [s]
+
+# ----------------------------------------------------------------------------- powertrain
+[powertrain]
+rpm_table    = [1500, 3000, 5000, 7000, 8500, 10000, 11500, 13000, 14000]
+torque_table = [105, 126, 147, 165, 174, 168, 153, 129, 105]     # torque a plena carga [N m]
+idle_rpm = 1800.0
+launch_rpm = 6000.0          # rpm efetivo mínimo (embreagem patinando na largada)
+rev_limit = 13500.0
+engine_brake_torque = 12.0   # arrasto do motor em rev_limit [N m]
+engine_inertia = 0.05        # motor + volante + embreagem [kg m²]
+gear_ratios = [5.8, 4.2, 3.4, 2.8, 2.45, 2.2]   # primária * câmbio, por marcha
+final_drive = 3.5
+efficiency = 0.92
+rear_drive_fraction = 1.0    # 1 = tração traseira, 0 = dianteira, 0..1 = AWD
+upshift_rpm = 12500.0
+downshift_rpm = 7500.0
+shift_time = 0.05            # corte de torque na troca [s]
+diff_preload = 20.0          # pré-carga do diferencial [N m] (aberto: preload = ramps = 0)
+diff_power_ramp = 0.3
+diff_coast_ramp = 0.3
+diff_stiffness = 100.0       # [N m s/rad]
+
+# ----------------------------------------------------------------------------- combustível
+# A massa inicial e a posição do tanque ficam no arquivo de hardpoints ([fuel_tank]). Aqui só o consumo:
+#   vazão [g/s] = idle_flow + bsfc * P_volante[kW] / 3600 * (1 + part_load_penalty * (1 - carga))
+# com P_volante = torque líquido do motor x rotação e carga = acelerador x limitador de rotação.
+# Em desaceleração (acelerador ~0 e rpm >= dfco_rpm) a injeção é cortada (0 g/s).
+# A massa, o CG e as inércias do carro são recalculados durante a volta conforme o tanque esvazia.
+[fuel]
+bsfc = 300.0               # consumo específico à plena carga [g/kWh]
+part_load_penalty = 0.35   # piora relativa do bsfc a carga parcial
+idle_flow = 0.30           # vazão básica com injeção ativa [g/s]
+dfco_rpm = 3500.0          # rpm mínimo p/ corte de injeção em desaceleração
+dfco_throttle = 0.02       # abertura abaixo da qual há corte
+density = 0.745            # densidade [kg/L] (só p/ relatar litros)
+
+# ----------------------------------------------------------------------------- piloto / ALVO da volta
+# O perfil de velocidade que o piloto persegue usa o atrito dos pneus (modelo ponto-massa) x grip_factor.
+# É uma ESTIMATIVA: alvo alto demais faz o carro passar do limite e sair da trajetória. Para achar o maior alvo
+# que o carro consegue seguir: python tune_lap.py --track ... --vehicle ... --hardpoints ...  (grava output/tune_lap/tuned_driver.toml).
+# Qualquer chave omitida usa o padrão do código; --grip/--grip-lat/--grip-brake/--grip-accel do run_lap.py têm prioridade.
+[driver]
+grip_factor = 0.92          # ALVO geral: fração do limite de aderência estimado (0-1)
+grip_lat = 1.0              # multiplicador do alvo só em curva (velocidade de curva)
+grip_brake = 1.0            # multiplicador do alvo só na frenagem
+grip_accel = 1.0            # multiplicador do alvo só na aceleração
+# heading_gain = 1.0        # ganho do erro de direção no esterço
+# heading_gain_speed = 15.0 # [m/s] acima disto o ganho cai como 1/v (sem isso o carro oscila a ~140 km/h)
+# slip_limit_drive = 0.35   # limitador de patinagem (tração) / slip_limit_brake = 0.25 (travamento)
+# max_lateral_error = 12.0  # aborta a volta se o erro lateral passar disso [m]
+
+# ----------------------------------------------------------------------------- numérica
+[numerics]
+dt_max = 0.001          # passo máximo interno do RK4 [s] (pode ser sobrescrito na execução: --dt-int)
+v_min = 3.0             # regularização do slip em baixa velocidade [m/s]
+w_eps = 2.0             # suavização do sinal da rotação (freio/rolamento) [rad/s]
+relax_min_speed = 4.0   # velocidade mínima usada na relaxation [m/s]

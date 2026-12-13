@@ -1,0 +1,159 @@
+# =============================================================================
+# hardpoints.toml — geometria do veículo por pontos 3D [m]
+# Origem NO SOLO sob o centro da roda dianteira; x p/ frente, y p/ esquerda, z p/ cima (ISO 8855).
+# Informe o lado ESQUERDO (y > 0); o direito é o espelho. Eixo traseiro em x = -entre-eixos.
+# Valores de exemplo (carro leve tipo fórmula): substitua pelos pontos do seu CAD.
+# =============================================================================
+
+# ----------------------------------------------------------------------------- carroceria
+[body]
+aero_center = [-0.85, 0.0, 0.45]   # centro de pressão da downforce -> define o balanço aero dianteiro/traseiro
+drag_height = 0.35                 # altura de aplicação do arrasto [m]
+
+# ----------------------------------------------------------------------------- direção
+[steering]
+rack_travel_per_rev = 0.094   # curso da cremalheira por volta do volante [m/rev]
+rack_limit = 0.045            # curso máximo da cremalheira p/ cada lado [m]
+# A barra de direção dianteira é definida em [susp_front]: tie_inner (cremalheira) e tie_outer (manga).
+# Esterço de cada roda, Ackermann, bump steer e relação de direção saem desta geometria.
+
+# ----------------------------------------------------------------------------- suspensão dianteira (esquerda)
+[susp_front]
+uca_front      = [ 0.1500,  0.2500,  0.2750]   # pivôs internos do braço superior (UCA)
+uca_rear       = [-0.1700,  0.2500,  0.2950]
+uca_outer      = [-0.0100,  0.5200,  0.3100]   # rótula superior (UBJ)
+lca_front      = [ 0.2000,  0.2200,  0.1300]   # pivôs internos do braço inferior (LCA)
+lca_rear       = [-0.2000,  0.2200,  0.1450]
+lca_outer      = [ 0.0050,  0.5400,  0.1350]   # rótula inferior (LBJ)
+tie_inner      = [-0.0900,  0.1200,  0.1900]   # barra de direção: ponto interno (na cremalheira)
+tie_outer      = [-0.0650,  0.5200,  0.2000]   # ponto externo (na manga)
+wheel_center   = [ 0.0000,  0.5900,  0.2286]
+actuation      = "pushrod"                          # "pushrod" ou "direct"
+pushrod_on     = "lca"                              # braço onde o push-rod se fixa: "lca" ou "uca"
+pushrod_outer  = [ 0.0000,  0.5050,  0.1400]   # ponto do push-rod no braço
+rocker_pushrod = [ 0.0000,  0.3200,  0.4400]   # pickup do push-rod no rocker
+rocker_spring  = [ 0.0000,  0.2900,  0.4900]   # pickup da mola/amortecedor no rocker
+rocker_axis_a  = [ 0.0800,  0.2600,  0.4000]   # eixo de rotação do rocker (2 pontos)
+rocker_axis_b  = [-0.0800,  0.2600,  0.4000]
+spring_chassis = [ 0.0000,  0.0400,  0.5150]   # fixação da mola/amortecedor no chassi
+
+# ----------------------------------------------------------------------------- suspensão traseira (esquerda)
+[susp_rear]
+uca_front      = [-1.4000,  0.2400,  0.2950]
+uca_rear       = [-1.7000,  0.2400,  0.2700]
+uca_outer      = [-1.5600,  0.5175,  0.3050]
+lca_front      = [-1.3500,  0.2150,  0.1400]
+lca_rear       = [-1.7500,  0.2150,  0.1400]
+lca_outer      = [-1.5450,  0.5300,  0.1350]
+tie_inner      = [-1.7175,  0.1800,  0.1900]   # barra de convergência (fixa no chassi)
+tie_outer      = [-1.6400,  0.5050,  0.2000]
+wheel_center   = [-1.5500,  0.5750,  0.2286]
+actuation      = "direct"                           # mola/amortecedor direto no braço inferior
+pushrod_outer  = [-1.5450,  0.5100,  0.1500]   # (direct) ponto no braço onde a mola se fixa
+rocker_pushrod = [0.0, 0.0, 0.0]                    # (não usados em "direct")
+rocker_spring  = [0.0, 0.0, 0.0]
+rocker_axis_a  = [0.0, 0.0, 0.0]
+rocker_axis_b  = [0.0, 0.0, 0.0]
+spring_chassis = [-1.5450,  0.3800,  0.4475]
+
+# ----------------------------------------------------------------------------- massas
+# corner = "" -> massa suspensa | "fl","fr","rl","rr" -> massa não suspensa daquela roda
+# symmetric = true cria a imagem espelhada (mesma massa); inertia = [Ixx, Iyy, Izz] próprios [kg m²]
+[[mass]]
+name = "piloto"
+mass = 70.0
+position = [-0.6, 0.0, 0.31]
+inertia = [4.5, 5.0, 3.0]
+[[mass]]
+name = "motor_cambio"
+mass = 50.0
+position = [-1.2, 0.0, 0.24]
+inertia = [1.0, 1.5, 1.2]
+[[mass]]
+name = "chassi_dianteiro"
+mass = 4.0
+position = [-0.1, 0.22, 0.26]
+symmetric = true
+inertia = [1.5, 0.5, 1.5]
+[[mass]]
+name = "chassi_central"
+mass = 6.0
+position = [-0.65, 0.25, 0.28]
+symmetric = true
+inertia = [2.5, 1.0, 2.5]
+[[mass]]
+name = "chassi_traseiro"
+mass = 6.0
+position = [-1.3, 0.22, 0.3]
+symmetric = true
+inertia = [2.0, 1.0, 2.0]
+[[mass]]
+name = "bico_asa_dianteira"
+mass = 7.0
+position = [0.6, 0.0, 0.14]
+inertia = [0.3, 0.3, 0.3]
+[[mass]]
+name = "asa_traseira"
+mass = 8.0
+position = [-1.95, 0.0, 0.78]
+inertia = [0.8, 0.5, 0.8]
+[[mass]]
+name = "radiador"
+mass = 4.5
+position = [-0.95, 0.28, 0.36]
+symmetric = true
+inertia = [0.2, 0.1, 0.2]
+[[mass]]
+name = "bateria_ecu"
+mass = 7.0
+position = [-0.95, 0.0, 0.28]
+[[mass]]
+name = "tanque"
+mass = 5.0
+position = [-0.9, 0.0, 0.22]
+[[mass]]
+name = "direcao_pedais"
+mass = 8.0
+position = [0.0, 0.0, 0.28]
+[[mass]]
+name = "escapamento"
+mass = 6.0
+position = [-1.5, 0.0, 0.2]
+[[mass]]
+name = "diferencial_corrente"
+mass = 10.0
+position = [-1.45, 0.0, 0.22]
+[[mass]]
+name = "carenagem"
+mass = 5.0
+position = [-0.9, 0.35, 0.28]
+symmetric = true
+inertia = [0.3, 0.2, 0.3]
+[[mass]]
+name = "extras_cabos_fluidos"
+mass = 22.0
+position = [-0.55, 0.0, 0.27]
+[[mass]]
+name = "roda_manga_freio_FL"
+mass = 8.5
+position = [0.0, 0.59, 0.2286]
+corner = "fl"
+inertia = [0.2, 0.3, 0.2]
+[[mass]]
+name = "roda_manga_freio_FR"
+mass = 8.5
+position = [0.0, -0.59, 0.2286]
+corner = "fr"
+inertia = [0.2, 0.3, 0.2]
+[[mass]]
+name = "roda_manga_freio_RL"
+mass = 9.5
+position = [-1.55, 0.575, 0.2286]
+corner = "rl"
+inertia = [0.2, 0.3, 0.2]
+[[mass]]
+name = "roda_manga_freio_RR"
+mass = 9.5
+position = [-1.55, -0.575, 0.2286]
+corner = "rr"
+inertia = [0.2, 0.3, 0.2]
